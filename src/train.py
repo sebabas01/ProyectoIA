@@ -4,22 +4,23 @@ import json
 from data_loader import get_datasets, IMAGE_SIZE
 from model import build_model
 
-EPOCHS = 10
+EPOCHS = 100
 
 
-def get_base_dir() -> Path:
+def get_project_root() -> Path:
     """
-    Returns the base directory of the project (where this file lives).
+    Returns the project root directory.
+    Assumes this file lives in: <project_root>/src/train.py
     """
-    return Path(__file__).resolve().parent
+    return Path(__file__).resolve().parent.parent
 
 
 def get_models_dir() -> Path:
     """
-    Returns the path to the models directory.
+    Returns the path to the models directory at the project root.
     Creates the directory if it does not exist.
     """
-    models_dir = get_base_dir() / "models"
+    models_dir = get_project_root() / "models"
     models_dir.mkdir(exist_ok=True)
     return models_dir
 
@@ -51,14 +52,14 @@ def main():
     model = build_model(num_classes)
 
     print("Starting training...")
-    history = model.fit(
+    model.fit(
         train_ds,
         validation_data=val_ds,
         epochs=EPOCHS,
     )
 
     models_dir = get_models_dir()
-    model_path = models_dir / "beverage_classifier.h5"
+    model_path = models_dir / "beverage_classifier.keras"
     print(f"Saving model to: {model_path}")
     model.save(model_path)
 

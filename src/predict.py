@@ -7,18 +7,19 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
 
-def get_base_dir() -> Path:
+def get_project_root() -> Path:
     """
-    Returns the base directory of the project (where this file lives).
+    Returns the project root directory.
+    Assumes this file lives in: <project_root>/src/predict.py
     """
-    return Path(__file__).resolve().parent
+    return Path(__file__).resolve().parent.parent
 
 
 def get_models_dir() -> Path:
     """
-    Returns the path to the models directory.
+    Returns the path to the models directory at the project root.
     """
-    return get_base_dir() / "models"
+    return get_project_root() / "models"
 
 
 def load_metadata(models_dir: Path):
@@ -36,14 +37,12 @@ def load_metadata(models_dir: Path):
 
 
 def load_trained_model(models_dir: Path):
-    """
-    Loads the trained model from disk.
-    """
-    model_path = models_dir / "beverage_classifier.h5"
+    model_path = models_dir / "beverage_classifier.keras"
     if not model_path.exists():
         raise FileNotFoundError(f"Model file not found: {model_path}")
 
     return load_model(model_path)
+
 
 
 def prepare_image(image_path: Path, image_size):

@@ -1,0 +1,12 @@
+{
+  "class_names": [
+    "cola",
+    "orange_juice",
+    "water"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "epochs": 100
+}
